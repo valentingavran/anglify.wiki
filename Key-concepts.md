@@ -5,8 +5,8 @@ Each component must provide a settings token so that Anglify users can globally 
 ## Getting started
 
 1. Create Settings Token & Token Interface
-    - ⚠️ All properties inside the settings interface must be optional. ⚠️
-    - ⚠️ Properties inside the settings interface must not use the BooleanLike type ⚠️
+    - ⚠️ All properties inside the settings interface must be optional.
+    - ⚠️ Properties inside the settings interface must not use the BooleanLike type
     
     ```typescript
     export const TOOLTIP_SETTINGS = new InjectionToken<Required<TooltipSettings>>('Tooltip Settings');
@@ -45,7 +45,7 @@ Each component must provide a settings token so that Anglify users can globally 
       // ...
     }
     ```
-    - ℹ️ The settings object now contains the default settings merged with the settings, which were overwritten by the user. ℹ️ 
+    - ⚠️ The settings object now contains the default settings merged with the settings, which were overwritten by the user.
 5. Initialise the input properties
     ```typescript
     @Input() public position: Position = this.settings.position;
