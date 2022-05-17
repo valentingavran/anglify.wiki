@@ -1,0 +1,1 @@
+This wiki is intended for people who are developing on Anglify or are interested in becoming part of the team.
