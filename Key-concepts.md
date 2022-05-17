@@ -2,7 +2,7 @@
 
 Each component must provide a settings token so that Anglify users can globally override the default values of the respective component. The advantage is that users no longer have to worry about forgetting to set some properties. For example, if every SnackBar in the project should be positioned on the top right, then you only have to define it once globally.
 
-## Workflow
+## Getting started
 
 1. Create Settings Token & Token Interface
     - ⚠️ All properties inside the settings interface must be optional. ⚠️
