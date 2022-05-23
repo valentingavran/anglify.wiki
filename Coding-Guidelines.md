@@ -28,3 +28,4 @@ export * from './modules/chip/chip.module';
 
 ## Key CSS definitions must be configurable via Custom CSS Properties
 ## All texts must use the global typography
+## _variables.scss must not contain any comments 
