@@ -5,19 +5,20 @@ Each component must provide a settings token so that Anglify users can globally 
 ## Getting started
 
 1. Create Settings Token & Token Interface
-    - ⚠️ All properties inside the settings interface must be optional.
+    - ⚠️ All properties inside the `Entire...` settings interface must be required.
     - ⚠️ Properties inside the settings interface must not use the BooleanLike type
+    - ⚠️ The TooltipSettings interface is the entry point for the end user. Partial makes all `EntireTooltipSettings` optional. This allows the user to overwrite only some settings and the rest are taken from the default settings
     
     ```typescript
     export const TOOLTIP_SETTINGS = new InjectionToken<Required<TooltipSettings>>('Tooltip Settings');
-
-    export interface TooltipSettings {
-       position?: Position;
-       hoverOpenDelay?: number;
-       touchOpenDelay?: number;
-       hoverCloseDelay?: number;
+    export interface EntireTooltipSettings = {
+       position: Position;
+       hoverOpenDelay: number;
+       touchOpenDelay: number;
+       hoverCloseDelay: number;
        // ...
-     }
+    }
+    export type TooltipSettings = Partial<EntireTooltipSettings>
     ```
 2. Define default component values
     ```typescript
