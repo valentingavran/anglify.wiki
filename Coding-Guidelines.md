@@ -25,3 +25,6 @@ export * from './modules/chip/chip.interface';
 export * from './modules/chip/chip.component';
 export * from './modules/chip/chip.module';
 ```
+
+## Key CSS definitions must be configurable via Custom CSS Properties
+## All texts must use the global typography
