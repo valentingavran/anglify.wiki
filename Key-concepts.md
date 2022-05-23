@@ -10,7 +10,6 @@ Each component must provide a settings token so that Anglify users can globally 
     - ⚠️ The TooltipSettings interface is the entry point for the end user. Partial makes all `EntireTooltipSettings` optional. This allows the user to overwrite only some settings and the rest are taken from the default settings
     
     ```typescript
-    export const TOOLTIP_SETTINGS = new InjectionToken<Required<TooltipSettings>>('Tooltip Settings');
     export interface EntireTooltipSettings = {
        position: Position;
        hoverOpenDelay: number;
@@ -19,10 +18,11 @@ Each component must provide a settings token so that Anglify users can globally 
        // ...
     }
     export type TooltipSettings = Partial<EntireTooltipSettings>
+    export const TOOLTIP_SETTINGS = new InjectionToken<TooltipSettings>('Tooltip Settings');
     ```
 2. Define default component values
     ```typescript
-    export const DEFAULT_TOOLTIP_SETTINGS: Required<TooltipSettings> = {
+    export const DEFAULT_TOOLTIP_SETTINGS: EntireTooltipSettings = {
       position: 'bottom',
       hoverOpenDelay: 0,
       touchOpenDelay: 0,
@@ -33,7 +33,7 @@ Each component must provide a settings token so that Anglify users can globally 
 3. Create and provide a SettingsProvider in your component or directive
     ```typescript
     @Directive({
-      providers: [createSettingsProvider<TooltipSettings>('anglifyTooltipSettings', DEFAULT_TOOLTIP_SETTINGS, TOOLTIP_SETTINGS)],
+      providers: [createSettingsProvider<EntireTooltipSettings>('anglifyTooltipSettings', DEFAULT_TOOLTIP_SETTINGS, TOOLTIP_SETTINGS)],
       // ...
     })
     export class TooltipDirective {
@@ -42,7 +42,7 @@ Each component must provide a settings token so that Anglify users can globally 
     ```
 4. Inject the provided settings
     ```typescript
-    public constructor(@Self() @Inject('anglifyTooltipSettings') private readonly settings: Required<TooltipSettings>) {
+    public constructor(@Self() @Inject('anglifyTooltipSettings') private readonly settings: EntireTooltipSsettings) {
       // ...
     }
     ```
